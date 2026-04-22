@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Евгений & Дарья</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(#eaf4ff, #f9fcff);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* ✨ Плавающие частицы */
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #a7d0ff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* 🌸 Лепестки */
+.petal {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #cfe6ff;
+  border-radius: 50% 0;
+  opacity: 0.7;
+  animation: fall 12s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+section {
+  padding: 80px 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-family: 'Playfair Display';
+  font-size: 60px;
+}
+
+.card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  margin: auto;
+  max-width: 520px;
+  border-radius: 25px;
+}
+
+/* 🎵 кнопка музыки */
+.music-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #a7d0ff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* формы */
+input, select, textarea {
+  width: 80%;
+  max-width: 300px;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button.submit {
+  background: #8ec5ff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Музыка -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">▶ Музыка</button>
+
+<!-- 💙 HERO -->
+<section class="hero visible">
+  <h1>Евгений & Дарья</h1>
+  <p>15 августа 2026</p>
+  <p>Мы будем счастливы разделить этот день с вами</p>
+</section>
+
+<!-- 💑 -->
+<section>
+  <div class="card">
+    <h2>Наша история</h2>
+    <p>Наша история началась неожиданно… и стала самым важным в нашей жизни 💙</p>
+  </div>
+</section>
+
+<!-- 📅 -->
+<section>
+  <div class="card">
+    <h2>День свадьбы</h2>
+    <p>16:00 — Сбор гостей</p>
+    <p>Ресторан Bellagio, Краснодар</p>
+  </div>
+</section>
+
+<!-- 📍 Яндекс карта -->
+<section>
+  <div class="card">
+    <h2>Как добраться</h2>
+    <iframe src="https://yandex.ru/map-widget/v1/?text=Bellagio%20Krasnodar&z=12"></iframe>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section>
+  <div class="card">
+    <h2>Подтвердите участие</h2>
+
+    <input id="name" placeholder="Ваше имя"><br>
+    <select id="status">
+      <option>Я приду</option>
+      <option>Не смогу</option>
+    </select><br>
+    <textarea id="comment" placeholder="Комментарий"></textarea><br>
+
+    <button class="submit" onclick="sendTelegram()">Отправить</button>
+  </div>
+</section>
+
+<script>
+// 🎵 музыка
+let playing = false;
+function toggleMusic() {
+  const music = document.getElementById("music");
+  playing ? music.pause() : music.play();
+  playing = !playing;
+}
+
+// ✨ анимация появления
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
+      sec.classList.add("visible");
+    }
+  });
+});
+
+// 🌸 генерация лепестков и частиц
+for (let i = 0; i < 20; i++) {
+  let p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random()*100 + "vw";
+  p.style.animationDuration = (5 + Math.random()*10) + "s";
+  document.body.appendChild(p);
+
+  let petal = document.createElement("div");
+  petal.className = "petal";
+  petal.style.left = Math.random()*100 + "vw";
+  petal.style.animationDuration = (8 + Math.random()*10) + "s";
+  document.body.appendChild(petal);
+}
+
+// 📩 отправка в Telegram
+function sendTelegram() {
+  const name = document.getElementById("name").value;
+  const status = document.getElementById("status").value;
+  const comment = document.getElementById("comment").value;
+
+  const token = "YOUR_BOT_TOKEN";
+  const chat_id = "YOUR_CHAT_ID";
+
+  const text = `Свадьба 💙\nИмя: ${name}\nОтвет: ${status}\nКомментарий: ${comment}`;
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: chat_id,
+      text: text
+    })
+  });
+
+  alert("Спасибо! Ответ отправлен 💙");
+}
+</script>
+
+</body>
+</html>
